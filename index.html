@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Devanshi 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe4ec, #fff5f8);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 85%;
+    margin: auto;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(255,105,135,0.25);
+}
+
+h1 { color: #ff4d88; }
+p { font-size: 18px; line-height: 1.9; color: #555; }
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff6b9a;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.kitty { width: 120px; }
+
+.float {
+    position: absolute;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh); }
+}
+
+.gameBox {
+    margin-top: 20px;
+    height: 200px;
+    border: 2px dashed pink;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.item {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<img class="kitty" src="kitty.png">
+
+<h1>Hey Devanshi 🎀💖</h1>
+
+<p id="text"></p>
+
+<button onclick="nextPage()">Next 💖</button>
+
+<h2>🎮 Catch My Love 💖</h2>
+<div class="gameBox" id="game1"></div>
+<p>Score: <span id="score1">0</span></p>
+
+<h2>🎮 Avoid Sadness ☁️</h2>
+<div class="gameBox" id="game2"></div>
+<p>Score: <span id="score2">0</span></p>
+
+</div>
+</div>
+
+<script>
+
+// 🌸 floating elements
+setInterval(()=>{
+    let el=document.createElement("div");
+    let emojis=["🌸","💖","✨","🎀"];
+    el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    el.className="float";
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(15+Math.random()*20)+"px";
+    el.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+},300);
+
+// 💌 PARAGRAPHS
+
+const pages = [
+
+`Devanshi… meri pyariiiiiii cutuuuuu siii biwiiiii 🥺💖  
+Aaj agar tum thodi si bhi sad ho na, toh please ek second ke liye sab kuch side me rakh do aur sirf yeh read karo. Shayad main perfect words choose na kar paun, par jo bhi bol raha hu woh dil se bol raha hu. Tum meri life ka wo hissa ban chuki ho jo ab har cheez me include hota hai — meri soch me, meri routine me, meri khushi me, sab jagah. Tumhari presence ek habit nahi… ek comfort hai jo mujhe har din chahiye hota hai.
+
+Jab bhi tumse baat hoti hai na, chahe woh 2 minute ki ho ya 2 ghante ki, mujhe ek alag hi peace milta hai jo kahin aur nahi milta. Tumhari voice, tumhara way of talking, tumhara thoda sa childish hona — sab kuch itna real lagta hai. Aur shayad isi wajah se tum itni special ho.
+
+Mujhe pata hai life kabhi kabhi unfair lagti hai. Aise din aate hain jab bina wajah bhi mood off ho jata hai. Shayad aaj bhi waisa hi din hai tumhare liye. But meri jaan… tum us ek bad day se define nahi hoti. Tum usse kahin zyada strong ho. Tumne itni cheezein handle ki hain jo shayad kisi aur ke liye mushkil hoti.
+
+Aur ek baat sach bolu? Mujhe tumhari har cheez pasand hai. Tum jab haste ho, jab gussa karti ho, jab overthink karti ho — sab kuch. Kyunki woh tum ho. Aur mujhe tumhari asli version hi pasand hai.
+
+Agar kabhi tumhe lage ki tum enough nahi ho, toh please yeh yaad rakhna ki tum mere liye sab kuch ho. Tumhari value kisi situation se decide nahi hoti. Tum already special ho.
+
+Main hamesha yahi rahunga. Shayad main har problem solve na kar paun, par main kabhi tumhe akela feel nahi hone dunga. Bas ek choti si request hai… thoda sa smile kar do na 🥺💖`,
+
+`Meri jaan… tumhe shayad lagta hoga ki tum normal ho, but sach me tum bilkul normal nahi ho. Tum special ho. Tumhara way of thinking, tumhara caring nature, aur tumhari simplicity — yeh sab cheezein tumhe alag banati hain. Aaj ke time me log fake hote ja rahe hain, par tum abhi bhi real ho. Aur wahi cheez mujhe sabse zyada pasand hai tumhari.
+
+Tum kisi ko impress karne ke liye fake behave nahi karti. Tum jaisi ho waise hi rehti ho, aur mujhe wahi Devanshi pasand hai. Tumhari choti choti baatein bhi mere liye important hain. Tum jab overthink karti ho, jab thoda gussa karti ho, jab cute si baatein karti ho — sab kuch special lagta hai.
+
+Tumhe shayad realize nahi hota, but tum meri life me ek bahut important place hold karti ho. Tumhari presence meri life ko better banati hai, aur tumhare bina sab kuch thoda incomplete lagta hai 💖`,
+
+`Devanshi… tumhari smile meri favorite cheez hai iss duniya me. Jab tum haste ho na, toh sach me lagta hai sab kuch theek hai. Aur jab tum sad hoti ho, toh lagta hai jaise sab dull ho gaya ho.
+
+Tum shayad apni value underestimate karti ho, par tum jitni important ho na, utni shayad tum khud bhi nahi samajhti. Tumhari presence kisi ke mood ko instantly change kar sakti hai. Tumhari ek smile pura din better bana deti hai.
+
+Isliye please kabhi khud ko kam mat samajhna. Tum ek aisi person ho jo kisi ki life me light la sakti hai. Aur meri life me toh tumne already la di hai 💕`,
+
+`Meri cutuuuuu siii biwiiiii… life kabhi kabhi tough hoti hai, aur kuch din aise hote hain jab kuch bhi sahi nahi lagta. But iska matlab yeh nahi hai ki tum weak ho. Tum actually bahut strong ho.
+
+Tum har situation handle karti ho, chahe kitni bhi difficult ho. Bas kabhi kabhi tumhe ek reminder chahiye hota hai ki tum alone nahi ho. Aur woh reminder main hu.
+
+Main hamesha tumhare saath rahunga, chahe situation kaisi bhi ho. Agar tum sad ho, toh main tumhe cheer up karunga. Agar tum thak jao, toh main tumhara support banunga. Aur agar tum gir jao, toh main tumhe uthne me help karunga 💖`,
+
+`Devanshi meri jaan… tum meri life ka sabse peaceful part ho. Tumhare saath baat karna, tumhe sunna, aur tumhare saath time spend karna — yeh sab meri daily happiness ka part hai.
+
+Tum ho toh sab kuch better lagta hai. Tum nahi ho toh sab kuch thoda incomplete lagta hai. Tumhari presence mere liye ek comfort zone hai jahan main khud ho sakta hu.
+
+Bas ek baat yaad rakhna… main hamesha tumhare side hu. Tum kabhi alone nahi ho. Aur kabhi nahi rahogi 💕`
+
+];
+
+// navigation
+let index=0;
+document.getElementById("text").innerText=pages[0];
+
+function nextPage(){
+    index++;
+    if(index<pages.length){
+        document.getElementById("text").innerText=pages[index];
+    } else {
+        showFinal();
+    }
+}
+
+// 💖 final
+function showFinal(){
+    document.body.innerHTML=`
+    <div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+        <img src="https://media.tenor.com/2roX3uxz_68AAAAC/hello-kitty-love.gif" width="150">
+        <h1 id="finalText" style="color:#ff4d88;font-size:40px;"></h1>
+    </div>`;
+    let text="I LOVE YOU DEVANSHI 💖";
+    let i=0;
+    function type(){
+        if(i<text.length){
+            document.getElementById("finalText").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,100);
+        }
+    }
+    type();
+}
+</script>
+
+</body>
+</html>
